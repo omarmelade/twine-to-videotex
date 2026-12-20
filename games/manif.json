@@ -1,0 +1,863 @@
+{
+ "format": "game-to-videotex/1",
+ "title": "#SécuritéGlobale",
+ "start": "init",
+ "source": {
+  "twine": "2.3.15",
+  "format": "Harlowe",
+  "format_version": "3.2.3",
+  "ifid": "D04DF647-2086-42D6-8754-AC7EB66C671E"
+ },
+ "passages": {
+  "init": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n\n\nLoi sécurité globale\nEx Article 24.\n\nEst puni d'un an d'emprisonnement et de 45 000 euros d'amende le fait de diffuser, par quelques moyens que ce soit et quel qu'en soit le support, dans le but qu'il soit porté atteinte à son intégrité physique ou psychique, l'image du visage ou tout autre élément d'identification d'un fonctionnaire de la police nationale ou d'un militaire de la gendarmerie nationale lorsqu'il agit dans le cadre d'une opération de police. \n"
+    },
+    {
+     "t": "goto",
+     "label": "Jouer",
+     "to": "Jouer"
+    },
+    {
+     "t": "set",
+     "vars": {
+      "lunettes.name": "lunettes",
+      "lunettes.description": "Les lunettes de plongée, les meilleures amies d'un militant.",
+      "lunettes.isCarried": false,
+      "lunettes.helped": false
+     }
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "set",
+     "vars": {
+      "serum.name": "serum",
+      "serum.description": "Un liquide salé qui a le goût des larmes.",
+      "serum.isCarried": false
+     }
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "set",
+     "vars": {
+      "megaphone.name": "megaphone",
+      "megaphone.description": "Un porte voix, vous permet de crier plus fort.",
+      "megaphone.isCarried": false
+     }
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "set",
+     "vars": {
+      "photo.name": "appareil photo",
+      "photo.description": "Un appareil photo à tirage immédiat, on peut le considerer comme une arme de guerre en ce moment.",
+      "photo.isCarried": false
+     }
+    }
+   ]
+  },
+  "Jouer": {
+   "tags": [],
+   "body": [
+    {
+     "t": "if",
+     "cond": [
+      "visited",
+      "nord"
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "Ouf, j'ai cru que mon costume allait se salir."
+      }
+     ],
+     "else": [
+      {
+       "t": "text",
+       "v": "\nVous êtes à l'arrière du cortège de la manifestation #StopLoiSecuriteGlobale.\nVous sortez de chez le tailleur et votre costard est impeccable.\nVous voulez rentrer chez vous.\nVous savez que la manifestation s'arrête normalement dans 1h, mais vous êtes pressé.\n"
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "text",
+       "v": "\nA l'est se trouve une pharmacie, très utile pour se soigner.\nA l'ouest, vous apercevez au loin un cordon de Gardiens de la paix se rapprocher, il y a entre vous une ruelle sombre.\nEn face, au nord, la manifestation progresse et vous n'apercevez pas le bout du cortège.\n"
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\nOù voulez vous aller ?\n"
+    },
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "lunettes.isCarried"
+      ],
+      [
+       "lit",
+       true
+      ]
+     ],
+     "then": [
+      {
+       "t": "goto",
+       "label": "Dans la manifestation",
+       "to": "nord"
+      }
+     ],
+     "else": [
+      {
+       "t": "goto",
+       "label": "Dans la manifestation",
+       "to": "nordbis"
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Vers les Gardiens de la paix",
+     "to": "ouest"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Dans la pharmacie",
+     "to": "est"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "nord": {
+   "tags": [],
+   "body": [
+    {
+     "t": "if",
+     "cond": [
+      "visited",
+      "magasin"
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "Mais que fais-je entouré de tous ces prolos."
+      }
+     ],
+     "else": [
+      {
+       "t": "text",
+       "v": "Vous êtes au coeur de la manifestation.\nLe public qui s'est rassemblé aujourd'hui est divers.\nOn y voit des Black Block, des gilets jaunes, des syndicalistes et j'en passe.\nVous pouvez rejoindre les Black Blocks.\nA l'est se trouve un magasin d'objets divers.\nDevant vous, au nord, vous apercevez la fin du cortège bloqué par des CRS bien equipés."
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Rejoindre les Black Blocks",
+     "to": "BlackBlock"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Entrez dans le magasin",
+     "to": "magasin"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "S'approcher des CRS",
+     "to": "CRS"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Arrière du cortège",
+     "to": "Jouer"
+    }
+   ]
+  },
+  "ouest": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous arrivez dans une ruelle silencieuse, sombre et un homme se tient assis au sol.\nIl vous appostrophe, car vous êtes bien habillé et se moque de vous.\n\"Jamais j'aurais cru voir un homme de votre statut dans une mani....\".\nIl n'arrive pas à finir sa phrase, et s'écroule surement de fatigue.\nVous vous demandez pourquoi cet homme était ici en marge, et surtout ce qu'il lui est arrivé.\n\n\nA côté de lui se trouve une paire de lunettes, qu'il n'as surement pas pu mettre.\nA l'est se trouve l'arrière du cortège.\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "lunettes.isCarried"
+      ],
+      [
+       "lit",
+       false
+      ]
+     ],
+     "then": [
+      {
+       "t": "action",
+       "id": "a1",
+       "label": "Prendre les lunettes",
+       "body": [
+        {
+         "t": "set",
+         "vars": {
+          "lunettes.isCarried": true
+         }
+        },
+        {
+         "t": "text",
+         "v": "Vous avez pris les lunettes de cet homme à terre."
+        }
+       ]
+      },
+      {
+       "t": "if",
+       "cond": [
+        "eq",
+        [
+         "var",
+         "serum.isCarried"
+        ],
+        [
+         "lit",
+         true
+        ]
+       ],
+       "then": [
+        {
+         "t": "action",
+         "id": "a2",
+         "label": "Aider l'homme",
+         "body": [
+          {
+           "t": "set",
+           "vars": {
+            "lunettes.isCarried": true
+           }
+          },
+          {
+           "t": "text",
+           "v": "Vous sortez votre serum et vous aspergez les yeux du malheureux.\nAprès quelques secondes, l'homme commence à grogner...\nPuis il se reveille petit à petit, en s'étirant et en criant\nIl vous demande qui vous êtes, vous lui expliquez toute la situation.\nIl vous remercie, vous offre ses lunettes et vous promet une bière d'ici quelques jours.\nVous lui retorquez que vous avez arreté de boire le jour de vos 18 ans, \nEt que vous trouvez que cela est de mauvais augure.\n...\nFinalement, après avoir discuté vous vous posez la question.\nVous pouvez allez "
+          },
+          {
+           "t": "goto",
+           "label": "boire une bière",
+           "to": "Bar",
+           "inline": true
+          },
+          {
+           "t": "text",
+           "v": " offerte par cet inconnu."
+          }
+         ]
+        }
+       ],
+       "else": []
+      }
+     ],
+     "else": []
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Arrière du cortège",
+     "to": "Jouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "est": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous arrivez dans la Pharmacie Darmanin.\nLe pharmacien vous propose du 'serum' physiologique.\nIl vous explique également que porter des lunettes c'est cool.\nA l'ouest se trouve l'arrière du cortège. \n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\nQue voulez-vous faire ?\n\n"
+    },
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "serum.isCarried"
+      ],
+      [
+       "lit",
+       false
+      ]
+     ],
+     "then": [
+      {
+       "t": "action",
+       "id": "a1",
+       "label": "Prendre le serum",
+       "body": [
+        {
+         "t": "set",
+         "vars": {
+          "serum.isCarried": true
+         }
+        },
+        {
+         "t": "text",
+         "v": "Le pharmacien comprend votre detresse et votre envie de rentrer chez vous, il vous offre le serum"
+        }
+       ]
+      }
+     ],
+     "else": []
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Arrière du cortège",
+     "to": "Jouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "BlackBlock": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous rejoignez un groupe de personnes vêtues de noir, non identifiables.\nVous aviez cru comprendre qu'elles allaient à un enterrement mais ce n'est pas le cas.\nLe groupe se sépare en deux sous-groupes.\nL'un, à l'"
+    },
+    {
+     "t": "goto",
+     "label": "est",
+     "to": "vitrineMAG",
+     "inline": true
+    },
+    {
+     "t": "text",
+     "v": ", s'attelle à casser des vitrines de magasins.\nL'autre, à l'"
+    },
+    {
+     "t": "goto",
+     "label": "ouest",
+     "to": "atkCRS",
+     "inline": true
+    },
+    {
+     "t": "text",
+     "v": ", fonce en direction des CRS et les attaque.\nVous ne pouvez plus faire marche arrière."
+    }
+   ]
+  },
+  "CRS": {
+   "tags": [],
+   "body": [
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "megaphone.isCarried"
+      ],
+      [
+       "lit",
+       false
+      ]
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "Vous allez à l'avant du cortège avec des lunettes et rien d'autre..\nVous pensez être dans un pays démocratique, pff.\nVous êtes un novice, votre visage n'est pas beau à voir,\nEt votre costume, n'en parlons pas.\n\n"
+      },
+      {
+       "t": "restart",
+       "label": "Rejouer"
+      },
+      {
+       "t": "text",
+       "v": "\n"
+      },
+      {
+       "t": "text",
+       "v": "\n"
+      }
+     ],
+     "else": [
+      {
+       "t": "text",
+       "v": "\nVous êtes en tête du cortège, et sortez votre mégaphone.\nVous commencez à scander des slogans dans le sens des manifestants,\nIls vous écoutent attentivement.\n"
+      },
+      {
+       "t": "action",
+       "id": "a1",
+       "label": "Suite",
+       "body": [
+        {
+         "t": "text",
+         "v": "Les brigades de CRS, qui étaient en train de vous charger s'arrêtent et vous écoutent. Vous prônez l'entraide et l'union des deux 'camps', soudain ..\n"
+        },
+        {
+         "t": "action",
+         "id": "a2",
+         "label": "Suite",
+         "body": [
+          {
+           "t": "text",
+           "v": "La foule vous applaudi, les CRS vous laissent passer en dehors de la manifestation.\n"
+          },
+          {
+           "t": "action",
+           "id": "a3",
+           "label": "Suite",
+           "body": [
+            {
+             "t": "text",
+             "v": "Tout le monde se met à rire, chanter, aussi bien les policiers que les manifestants.\nIls partent alors tous main dans la main en direction de l'Elysée, dans le but de redonner le pouvoir au peuple.\n"
+            },
+            {
+             "t": "action",
+             "id": "a4",
+             "label": "Suite",
+             "body": [
+              {
+               "t": "text",
+               "v": "Votre mission est finie agent spécial, rentrez chez vous, et faites un bon plat.\nBravo, vous pouvez "
+              },
+              {
+               "t": "restart",
+               "label": "rejouer",
+               "inline": true
+              },
+              {
+               "t": "text",
+               "v": " pour decouvrir toutes les branches du scénario.\n"
+              },
+              {
+               "t": "hr"
+              },
+              {
+               "t": "text",
+               "v": "\nVous pouvez aussi envoyer vos scenarios à \nl'adresse mail : omarmelade.contact@gmail.com, \nje me ferais un plaisir de les transformer en aventures. \n\n\nMerci d'avoir joué, \nomarmelade.\n\n"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "v": "\n"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n\n"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "text",
+     "v": "\n\n"
+    }
+   ]
+  },
+  "magasin": {
+   "tags": [],
+   "body": [
+    {
+     "t": "if",
+     "cond": [
+      "and",
+      [
+       "eq",
+       [
+        "var",
+        "photo.isCarried"
+       ],
+       [
+        "lit",
+        false
+       ]
+      ],
+      [
+       "eq",
+       [
+        "var",
+        "megaphone.isCarried"
+       ],
+       [
+        "lit",
+        false
+       ]
+      ]
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "\nBonjour, Monsieur, que puis-je faire pour vous ?\nL'épicier propose de vous aider mais vous avez déjà repéré ce qu'il vous faut.\nVous scrutez des yeux les articles.\nVous voyez un appareil photo à tirage immédiat, soit une arme de guerre en ce moment.\nEt vous trouvez un porte voix, vous permet de crier plus fort.\nA l'ouest se trouve le cortège de manifestant.\n"
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "text",
+       "v": "\n"
+      },
+      {
+       "t": "action",
+       "id": "a1",
+       "label": "Appareil photo",
+       "body": [
+        {
+         "t": "set",
+         "vars": {
+          "photo.isCarried": true
+         }
+        },
+        {
+         "t": "hr"
+        },
+        {
+         "t": "text",
+         "v": " Vous prenez l'appareil photo, votre équipement devient lourd, vous ne pouvez plus prendre le porte voix."
+        }
+       ]
+      },
+      {
+       "t": "action",
+       "id": "a2",
+       "label": "Porte voix",
+       "body": [
+        {
+         "t": "set",
+         "vars": {
+          "megaphone.isCarried": true
+         }
+        },
+        {
+         "t": "hr"
+        },
+        {
+         "t": "text",
+         "v": " Vous prenez le porte voix, tout excité par le fait de l'essayer vous ne pensez pas à prendre l'appareil photo."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "t": "text",
+       "v": "L'épicier s'énerve il considère votre aller-retour comme un manque de respect qui fait penser que vous n'êtes pas satisfait.\n"
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "text",
+       "v": "\n\" Bonjour, pourquoi revenez vous, \nCe que je vous ai vendu ne vous a pas suffit !\nDans tout les cas je n'ai plus rien pour vous.\nRevenez un autre jour. \""
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "text",
+       "v": "\nIl n'est plus question de faire affaire ici.\n"
+      }
+     ]
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "goto",
+     "label": "Sortir du magasin",
+     "to": "nord"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "nordbis": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Sans protection oculaire, vous vous retrouvez au coeur de l'action.\nVos yeux vous piquent, vous essayez de prendre votre téléphone mais vous faites un malaise.\n\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n\n"
+    },
+    {
+     "t": "restart",
+     "label": "Rejouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "Bar": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous êtes au bar avec votre nouvel ami.\nLa conversation est agité le courant passe, il vous dit qu'il s'appelle Gabriel.\nIl ne vous donne pas son nom de famille, vous faite de même .\nIl vous semble digne confiance.\nLa degustation continue..\nGabriel commande une 4 ème bière que le barman lui refuse.\nGabriel s'embale mais il semble connaitre le serveur que tout le monde appelle Fabrice.\nAu final Fabrice a mal prit les insultes à répétitions de Gabriel, ils ne devaient pas être amis.\nVous êtes jeté hors du bar.\nUn taxi s'arrète, vous et votre equipier montez dans le vehicule.\nVous decouvrez que c'est votre superieur.\nIl trouve que vous vous êtes trop écarté de votre objectif, et vous oblige à retourner au travail, ..\nVous pouvez "
+    },
+    {
+     "t": "goto",
+     "label": "coopérer",
+     "to": "nord",
+     "inline": true
+    },
+    {
+     "t": "text",
+     "v": " ou vous "
+    },
+    {
+     "t": "goto",
+     "label": "révolter",
+     "to": "Voiture",
+     "inline": true
+    },
+    {
+     "t": "text",
+     "v": "."
+    }
+   ]
+  },
+  "Voiture": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous restez dans la voiture et exposez vos arguments, \nvous ne voulez plus faire cette mission, car vous trouvez\nqu'elle ne correspond plus à vos principes, ...\nVous n'avez pas le temps d'achever votre plaidoyer,\nVotre employeur vous tue.\n\n"
+    },
+    {
+     "t": "restart",
+     "label": "Rejouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "vitrineMAG": {
+   "tags": [],
+   "body": [
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "photo.isCarried"
+      ],
+      [
+       "lit",
+       true
+      ]
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "\nVous n'attaquez pas les policiers.\nVous faites semblant de filmer leurs actions, et celles des Black Block,\nAlors que vous n'êtes munis que d'un simple appareil photo.\nTout le monde vous laisse tranquille...\nSauf que l'homme a qui vous aviez volé les lunettes dans la ruelle est là.\nIl vous agresse, vous finissez à l'hôpital, vous êtes désormais paraplégique."
+      }
+     ],
+     "else": []
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "if",
+     "cond": [
+      "eq",
+      [
+       "var",
+       "photo.isCarried"
+      ],
+      [
+       "lit",
+       false
+      ]
+     ],
+     "then": [
+      {
+       "t": "text",
+       "v": "\nVous n'avez pas de quoi capturer l'instant, les policiers vous tabassent.\nIls pensaient que vous faisiez partie des Black Block, c'est ce qu'ils écrivent dans leurs rapports.\nVous ne pouvez rien prouver, vous êtes incarceré suite à leurs accusations."
+      }
+     ],
+     "else": []
+    },
+    {
+     "t": "text",
+     "v": "\n\n"
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    },
+    {
+     "t": "restart",
+     "label": "Rejouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  },
+  "atkCRS": {
+   "tags": [],
+   "body": [
+    {
+     "t": "text",
+     "v": "Vous n'avez aucune arme les CRS vous repèrent et vous emmènent.\nVous n'êtes pas malin, ce soir pas de repas chaud pour vous, vous finissez en GAV.\n\n"
+    },
+    {
+     "t": "restart",
+     "label": "Rejouer"
+    },
+    {
+     "t": "text",
+     "v": "\n"
+    }
+   ]
+  }
+ }
+}
