@@ -27,3 +27,13 @@
 - Le menu de 3615 GOOFY place les rubriques en lignes 20, 21, 22... (`ligne_blanche(20 + $i, ...)`), puis le
   message en ligne 23 et la saisie en ligne 24. Il n'a donc de place que pour 3 rubriques : à 4 ou 5, il faut
   remonter la liste (dessin plus court, ou deux colonnes) avant d'ajouter MANIF.
+
+## 2026-12-20 — Rubrique MANIF en ligne sur 3615 GOOFY
+
+- Fait après le déploiement de DICO (menu à 4 rubriques par page : MANIF est en page 2, rubrique 5).
+- `~/minitel-omarmelade` : ligne MANIF dans `RUBRIQUES` (index.php), `manif.php`, dossier `gtv/` (moteur + jeu).
+- Dockerfile : `COPY manif.php`, `COPY gtv/`, `test_engine.php` lancé au build puis retiré du site.
+- Image précédente : `omarmelade:prev-manif`. Testé dans un conteneur jetable, puis en ligne :
+  `index.php` + ENVOI 5 mène à `manif.php`, qui affiche l'écran titre.
+- Mettre à jour le jeu : reconvertir, copier `gtv_*.php` et `games/` dans `~/minitel-omarmelade/gtv/`, rebuild.
+- Retour arrière : `docker rm -f omarmelade` puis relancer avec l'image `omarmelade:prev-manif`.
