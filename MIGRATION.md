@@ -19,3 +19,11 @@
 2. Ajouter `['MANIF', "Jeu #SecuriteGlobale", 'manif.php']` à `RUBRIQUES` dans `index.php`.
 3. Dockerfile : `COPY manif.php` et `COPY gtv/ /var/www/html/gtv/`, plus `php /opt/test_engine.php` au build.
 4. `docker tag omarmelade omarmelade:prev-manif`, puis build et relance habituels.
+
+### Attention avant le déploiement (2026-12-20)
+
+- Un autre chantier ajoute aussi une rubrique DICO (tag `prev-dico`). Relire `index.php` et le Dockerfile tels
+  qu'ils sont au moment du déploiement, ajouter MANIF par-dessus, ne rien écraser.
+- Le menu de 3615 GOOFY place les rubriques en lignes 20, 21, 22... (`ligne_blanche(20 + $i, ...)`), puis le
+  message en ligne 23 et la saisie en ligne 24. Il n'a donc de place que pour 3 rubriques : à 4 ou 5, il faut
+  remonter la liste (dessin plus court, ou deux colonnes) avant d'ajouter MANIF.
